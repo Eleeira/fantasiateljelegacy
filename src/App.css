@@ -1,0 +1,19 @@
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) translateY(-2px);
+    opacity: 0.6;
+  }
+}
+
+.flame {
+  background: radial-gradient(circle at 30% 30%, #ffb347, #ff8c00);
+  box-shadow: 0 0 6px #ffb347, 0 0 15px #ffcc33;
+}
+
+.animate-flicker {
+  animation: flicker 0.8s infinite ease-in-out;
+}
