@@ -47,12 +47,8 @@ function App() {
   return (
   <BrowserRouter>
 
-<div className="font-sans">
 
-
-
-
-    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-[#0c0301] text-gray-900 dark:text-white transition-colors duration-300">
+    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-300">
       <Header darkMode={darkMode} toggleDarkMode={() => setDarkMode(prev => !prev)} />
       <main className="flex-grow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -68,7 +64,7 @@ function App() {
       <Footer />
     </div>
 
-    </div>
+    
   </BrowserRouter>
 );
 

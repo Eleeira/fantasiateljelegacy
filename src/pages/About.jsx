@@ -5,9 +5,9 @@ export default function About() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <section className="p-8 max-w-3xl mx-auto">
       <div className="flex justify-center items-center gap-4 mb-4">
-          <Candle />
+          
           <h1 className="text-4xl font-bold">OM MIG</h1>
-          <Candle />
+      
         </div>
       
       <p className="text-gray-600 text-md mt-15 pl-10 pr-10 pt-20 leading-normal text-center">

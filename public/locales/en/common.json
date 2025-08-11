@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "About",
+    "contact": "Contact",
+    "prices": "Prices"
+  },
+  "hero": {
+    "title": "Hi, I'm Hildur",
+    "subtitle": "Photographer & Web Designer"
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  },
+  "lang": {
+    "it": "Italian",
+    "en": "English"
+  }
+}

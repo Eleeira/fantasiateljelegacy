@@ -7,9 +7,9 @@ export default function Prices() {
       
       
       <div className="flex justify-center items-center gap-4 mb-4">
-          <Candle />
+          
           <h1 className="text-4xl font-bold">TJÄNSTER och PRISER</h1>
-          <Candle />
+          
         </div>
      
      

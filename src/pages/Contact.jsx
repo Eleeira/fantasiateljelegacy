@@ -7,15 +7,15 @@ export default function Contact() {
      
 
      <div className="flex justify-center items-center gap-4 mb-4">
-               <Candle />
-               <h1 className="text-4xl font-bold">KONTAKTA MIG!</h1>
-               <Candle />
+               
+               <h1 className="text-4xl font-bold">KONTAKTA MIG</h1>
+               
              </div>
      
 
-      <p className="mb-6 text-gray-700 mt-20 mb-20">
-        Vuoi collaborare, prenotare uno shooting o semplicemente fare una domanda?
-        Compila il modulo qui sotto o scrivimi direttamente.
+      <p className=" text-gray-700 mt-20 mb-10">
+      Vill du samarbeta, boka en tjänst eller bara ställa en fråga?
+      Fyll i formuläret nedan eller skriv direkt till mig!
       </p>
 
       <ContactForm />

@@ -10,9 +10,9 @@ export default function Portfolio() {
       <section className="p-8 max-w-6xl mx-auto">
 
 <div className="flex justify-center items-center gap-4 mb-4">
-          <Candle />
+          
           <h1 className="text-4xl font-bold">PORTFOLIO</h1>
-          <Candle />
+          
         </div>
 
 

@@ -46,8 +46,9 @@ export default {
 
 
       fontFamily: {
-        sans: ["sans-serif", "Montserrat"],
-
+        montserrat: ['Montserrat', 'sans-serif'],
+        robotoCondensed: ['"Roboto Condensed"', 'sans-serif'],
+        gfs: ['"GFS Didot"', 'serif'],
       },
       colors: {
         primary: "#1e40af", // blu scuro

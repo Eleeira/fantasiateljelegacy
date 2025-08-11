@@ -6,7 +6,7 @@ export default function ContactForm() {
       <div>
         <input type="hidden" name="_gotcha" style={{ display: "none" }} />
 
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700">namn</label>
+        <label htmlFor="name" className="block text-sm font-medium text-gray-500 dark:text-gray-100">namn</label>
         <input
           type="text"
           id="name"
@@ -17,7 +17,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700">e-post</label>
+        <label htmlFor="email" className="block text-sm font-medium text-gray-500 dark:text-gray-100">e-post</label>
         <input
           type="email"
           id="email"
@@ -28,7 +28,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700">meddelande</label>
+        <label htmlFor="message" className="block text-sm font-medium text-gray-500 dark:text-gray-100">meddelande</label>
         <textarea
           id="message"
           name="message"
@@ -40,9 +40,9 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="flex justify-center items-center bg-[#FFFFF0] hover:bg-[#F0FFFF] text-black font-semibold py-2 px-4 rounded"
+        className="flex justify-center items-center bg-gray-300 hover:bg-gray-800 text-black hover:text-gray-100 font-semibold py-2 px-4 rounded"
       >
-        Invia messaggio
+        Skicka Meddelande
       </button>
     </form>
   );

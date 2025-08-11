@@ -1,0 +1,21 @@
+{
+    "nav": {
+      "home": "Hem",
+      "portfolio": "Portfolio",
+      "about": "Om mig",
+      "contact": "Kontakta",
+      "prices": "Priser"
+    },
+    "hero": {
+      "title": "Hej, jag är Hildur",
+      "subtitle": "Fotograf & Web Designer"
+    },
+    "footer": {
+      "rights": "Alla rättigheter förbehållna"
+    },
+    "lang": {
+      "it": "Italienska",
+      "en": "Engelska",
+      "sv": "Svenska"
+    }
+  }

@@ -11,9 +11,9 @@ export default function Home() {
     
    <section className="p-8 text-center">
   <div className="flex justify-center items-center gap-4 mb-4">
-    <Candle />
+    
     <h1 className="text-4xl font-bold">VÄLKOMMEN</h1>
-    <Candle />
+    
   </div>
 
   <p className="text-gray-600 text-lg mt-15 pl-20 pr-20 pt-40 leading-normal">
