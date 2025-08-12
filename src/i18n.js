@@ -13,6 +13,7 @@ i18n
   .init({
     fallbackLng: "sv",
     supportedLngs: ["sv", "it", "en"],
+    ns: ["common","about"],
     ns: ["common"],
     defaultNS: "common",
     load: "languageOnly",
