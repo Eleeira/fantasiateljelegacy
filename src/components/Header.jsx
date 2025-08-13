@@ -1,40 +1,49 @@
-// src/components/Header.jsx
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import logo from "../assets/logo.svg";
+import fan from "../assets/fan.svg"
+import ToggleTheme from "./ThemeToggle";
 
 
-
-import i18n from "i18next";
-console.log("lang:", i18n.resolvedLanguage);
 
 export default function Header({ darkMode, toggleDarkMode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+  
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <header className="bg-white dark:bg-[#0c0301] shadow-md sticky top-0 z-50 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         {/* LOGO (file in /public) */}
         <Link to="/" className="block w-32">
-          <img src={logo} alt="Fantasiateljé" className="h-10 w-auto object-contain" />
+          <img src={logo} alt="Fantasiateljé" className="h-10 w-auto object-contain dark:hidden" />
+          <img src={fan} alt="Fantasiateljé" className="h-10 w-auto object-contain hidden dark:block" />
         </Link>
 
-        {/* HAMBURGER (mobile) */}
+        {/* LINGUE (solo mobile) + HAMBURGER */}
+        <div className="flex items-center gap-2 md:hidden">
+        <LanguageToggles />
+        <ToggleTheme darkMode={darkMode} onToggle={toggleDarkMode} />  {/* 👈 show only on mobile thanks to container md:hidden */}
         <button
-          className="md:hidden text-gray-700 dark:text-gray-200"
-          onClick={() => setIsMenuOpen((s) => !s)}
-          aria-expanded={isMenuOpen}
-          aria-label="Apri/chiudi menu"
+        className="text-gray-700 dark:text-gray-200"
+        onClick={() => setIsMenuOpen(s => !s)}
+        aria-expanded={isMenuOpen}
+        aria-label="Apri/chiudi menu"
         >
-          ☰
-        </button>
+      ☰
+    </button>
+  </div>
 
         {/* NAV + TOGGLES (desktop) */}
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden md:flex items-center space-x-8">
           <Nav />
           <LanguageToggles />
-          <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+          <ToggleTheme darkMode={darkMode} onToggle={toggleDarkMode} />
+
         </div>
       </div>
 
@@ -43,8 +52,8 @@ export default function Header({ darkMode, toggleDarkMode }) {
         <div className="md:hidden px-4 pb-4 flex flex-col gap-2">
           <Nav isMobile />
           <div className="flex items-center gap-3">
-            <LanguageToggles />
-            <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        
+
           </div>
         </div>
       )}
@@ -55,8 +64,8 @@ export default function Header({ darkMode, toggleDarkMode }) {
 function Nav({ isMobile = false }) {
   const { t } = useTranslation();
   const baseStyle = isMobile ? "block py-2 text-base" : "text-sm";
-  const inactive = `text-gray-900 dark:text-gray-300 hover:text-gray-900 hover:font-semibold ${baseStyle}`;
-  const active = `text-gray-600 dark:text-gray-100 font-bold underline ${baseStyle}`;
+  const inactive = `text-gray-900 dark:text-gray-100 hover:text-gray-900 hover:font-bold hover:uppercase ${baseStyle}`;
+  const active = `text-gray-600 dark:text-gray-100 font-bold underline uppercase ${baseStyle}`;
 
   return (
     <>
@@ -109,23 +118,11 @@ function LanguageToggles({ className = "" }) {
     <div
       role="group"
       aria-label="Language"
-      className={`inline-flex items-center gap-1 border border-gray-300 dark:border-gray-600 rounded-xl p-1 ${className}`}
+      className={`inline-flex items-center gap-1 rounded-xl p-1 ${className}`}
     >
       <Btn lng="sv" label="SV" />
       <Btn lng="it" label="IT" />
       <Btn lng="en" label="EN" />
     </div>
-  );
-}
-
-function ThemeToggle({ darkMode, toggleDarkMode }) {
-  return (
-    <button
-      onClick={toggleDarkMode}
-      className="flex items-center gap-2 px-3 py-1.5 rounded text-gray-800 dark:text-gray-100 hover:scale-105 transition"
-      aria-label="Cambia tema"
-    >
-      {darkMode ? "🌔" : "🌒"}
-    </button>
   );
 }

@@ -3,7 +3,8 @@ import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import Backend from "i18next-http-backend";
 
-// Vite setta questa variabile in base alla tua config (es. "/fantasiatelje/")
+
+
 const BASE = import.meta.env.BASE_URL || "/";
 
 i18n
@@ -13,7 +14,7 @@ i18n
   .init({
     fallbackLng: "sv",
     supportedLngs: ["sv", "it", "en"],
-    ns: ["common","about"],
+    ns: ["common","about", "home", "portfolio", "prices", "contact", "contactForm"],
     ns: ["common"],
     defaultNS: "common",
     load: "languageOnly",
@@ -21,10 +22,11 @@ i18n
     interpolation: { escapeValue: false },
     detection: { order: ["localStorage", "navigator", "htmlTag"], caches: ["localStorage"] },
     backend: {
-      // 👇 carica da /fantasiatelje/locales/... in prod, e da /locales/... in dev
+      
+
       loadPath: `${BASE}locales/{{lng}}/{{ns}}.json`
     },
-    react: { useSuspense: true }
+    react: { useSuspense: false }
   });
 
 export default i18n;

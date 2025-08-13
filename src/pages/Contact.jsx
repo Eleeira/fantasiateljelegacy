@@ -1,26 +1,34 @@
+import { useTranslation } from "react-i18next";
 import ContactForm from "../components/ContactForm";
-import Candle from "../components/Candle";
 
 export default function Contact() {
+  const { t } = useTranslation("contact");
+
   return (
-    <section className="p-8 max-w-2xl mx-auto">
-     
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="p-8 max-w-3xl mx-auto">
+        <div className="flex justify-center items-center gap-4 mb-4">
+          <h1 className="text-4xl font-bold">{t("title")}</h1>
+        </div>
 
-     <div className="flex justify-center items-center gap-4 mb-4">
-               
-               <h1 className="text-4xl font-bold">KONTAKTA MIG</h1>
-               
-             </div>
-     
+        <p className="text-gray-600 dark:text-gray-300 text-md mt-6 leading-normal text-center">
+          {t("intro")}
+        </p>
 
-      <p className=" text-gray-700 mt-20 mb-10">
-      Vill du samarbeta, boka en tjänst eller bara ställa en fråga?
-      Fyll i formuläret nedan eller skriv direkt till mig!
-      </p>
+        <div className="mt-8 pt-20">
+          <ContactForm />
+        </div>
 
-      <ContactForm />
-
-   
-    </section>
+        <p className="text-center text-gray-600 dark:text-gray-300 mt-8">
+          {t("alt_contact")}{" "}
+          <a
+            href="mailto:info@fantasiatelje.se"
+            className="text-blue-600 dark:text-blue-400 underline"
+          >
+            info@fantasiatelje.se
+          </a>
+        </p>
+      </section>
+    </div>
   );
 }

@@ -1,0 +1,20 @@
+{
+  "fields": {
+    "name": "Namn",
+    "email": "E-post",
+    "message": "Meddelande"
+  },
+  "placeholders": {
+    "name": "Skriv ditt namn",
+    "email": "Skriv din e-postadress",
+    "message": "Skriv ditt meddelande..."
+  },
+  "buttons": {
+    "send": "Skicka"
+  },
+  "status": {
+    "sending": "Skickar...",
+    "success": "Meddelandet skickades! Tack.",
+    "error": "Ett fel uppstod. Försök igen."
+  }
+}

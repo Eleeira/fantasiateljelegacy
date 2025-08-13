@@ -1,0 +1,20 @@
+{
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message"
+  },
+  "placeholders": {
+    "name": "Enter your name",
+    "email": "Enter your email",
+    "message": "Write your message..."
+  },
+  "buttons": {
+    "send": "Send"
+  },
+  "status": {
+    "sending": "Sending...",
+    "success": "Message sent! Thank you.",
+    "error": "An error occurred. Please try again."
+  }
+}

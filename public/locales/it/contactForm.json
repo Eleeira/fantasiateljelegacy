@@ -1,0 +1,20 @@
+{
+  "fields": {
+    "name": "Nome",
+    "email": "Email",
+    "message": "Messaggio"
+  },
+  "placeholders": {
+    "name": "Inserisci il tuo nome",
+    "email": "Inserisci la tua email",
+    "message": "Scrivi il tuo messaggio..."
+  },
+  "buttons": {
+    "send": "Invia"
+  },
+  "status": {
+    "sending": "Invio in corso...",
+    "success": "Messaggio inviato! Grazie.",
+    "error": "Si è verificato un errore. Riprova."
+  }
+}
