@@ -1,0 +1,11 @@
+{
+  "success": {
+    "title": "Thanks!",
+    "body": "Your message has been sent. I’ll get back to you soon.",
+    "close": "Close"
+  },
+  "error": {
+    "title": "Oops!",
+    "body": "Something went wrong. Please try again later."
+  }
+}
