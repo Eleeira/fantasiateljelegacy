@@ -114,7 +114,9 @@ export default function ContactForm() {
           disabled={loading}
           className="flex justify-center items-center font-semibold py-2 px-4 rounded transition bg-gray-900 text-white hover:opacity-90 disabled:opacity-60 dark:bg-[#e6d5c3] dark:text-[#180a07] dark:hover:bg-[#c9975d]"
         >
-          {loading ? t("buttons.sending") ?? "Invio..." : t("buttons.send")}
+          {loading
+    ? t("buttons.sending", { defaultValue: "Invio..." })   // 👈 fallback i18n
+    : t("buttons.send",    { defaultValue: "Invia" })}
         </button>
 
         {err && (
