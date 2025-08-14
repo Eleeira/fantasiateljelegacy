@@ -26,20 +26,30 @@ jobs:
       - name: Checkout target ref
         uses: actions/checkout@v4
         with:
-          # Se lanci manualmente, usa 'ref' passato come input; altrimenti resta sul commit del push
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20
           cache: npm
 
-      - name: Install deps
-        run: npm ci
+      - name: Install deps (ci if lockfile, else install)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
 
       - name: Build
         run: npm run build
+
+      - name: SPA fallback (React Router / Vite)
+        run: |
+          if [ -f dist/index.html ]; then
+            cp dist/index.html dist/404.html || true
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
