@@ -12,7 +12,7 @@ export default function Footer() {
         </p>
         <div className="space-x-4 mt-2 md:mt-0">
           <a
-            href="https://www.instagram.com"
+            href="https://www.instagram.com/josefsdotterfotografi"
             target="_blank"
             rel="noreferrer"
             className="hover:text-gray-800 dark:hover:text-white transition-colors"
@@ -20,7 +20,7 @@ export default function Footer() {
             Instagram
           </a>
           <a
-            href="https://www.linkedin.com"
+            href="www.linkedin.com/in/adadigitalservices"
             target="_blank"
             rel="noreferrer"
             className="hover:text-gray-800 dark:hover:text-white transition-colors"
