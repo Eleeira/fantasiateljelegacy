@@ -1,14 +1,14 @@
-turename: Deploy to GitHub Pages (branch-based)
+name: Deploy to GitHub Pages (branch-based)
 
 on:
   push:
-    branches: [ feature/i18n-transitions ] # cambia se vuoi un altro branch dedicato
+    branches: [ "feature/i18n-transitions" ] # deploy da questo branch
   workflow_dispatch:
     inputs:
       ref:
         description: "Git ref (branch, tag o commit) da pubblicare"
         required: false
-        default: "deploy"
+        default: "feature/i18n-transitions"
 
 permissions:
   contents: read
