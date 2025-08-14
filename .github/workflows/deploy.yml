@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages (branch-based)
+
+on:
+  push:
+    branches: [ "feature/i18n-transitions" ] # deploy da questo branch
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref (branch, tag o commit) da pubblicare"
+        required: false
+        default: "feature/i18n-transitions"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target ref
+        uses: actions/checkout@v4
+        with:
+          # Se lanci manualmente, usa 'ref' passato come input; altrimenti resta sul commit del push
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
