@@ -2,13 +2,15 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 export default function ContactForm() {
-  const { t } = useTranslation("contactForm");
+  const { t } = useTranslation("contactForm"); // Form
+  const { t: tModal } = useTranslation("modal"); // Modale
+
   const [loading, setLoading] = useState(false);
   const [ok, setOk] = useState(false);
   const [err, setErr] = useState("");
 
   const onSubmit = async (e) => {
-    e.preventDefault();          // ⟵ blocca il redirect del form
+    e.preventDefault();
     setLoading(true);
     setOk(false);
     setErr("");
@@ -21,17 +23,17 @@ export default function ContactForm() {
         {
           method: "POST",
           body: fd,
-          headers: { Accept: "application/json" }, // non impostare Content-Type con FormData!
+          headers: { Accept: "application/json" },
         }
       );
 
       if (!res.ok) {
         const text = await res.text();
-        throw new Error(`HTTP ${res.status} – ${text.slice(0,200)}`);
+        throw new Error(`HTTP ${res.status} – ${text.slice(0, 200)}`);
       }
 
-      setOk(true);                        // ⟵ apri modale di successo
-      e.currentTarget.reset();            // opzionale: pulisci il form
+      setOk(true);
+      e.currentTarget.reset();
     } catch (error) {
       setErr(error?.message || "Invio fallito");
     } finally {
@@ -42,12 +44,19 @@ export default function ContactForm() {
   return (
     <>
       <form onSubmit={onSubmit} className="space-y-4" autoComplete="on">
-        {/* Honeypot antispam */}
-        <input type="text" name="_gotcha" style={{ display: "none" }} autoComplete="off" />
+        <input
+          type="text"
+          name="_gotcha"
+          style={{ display: "none" }}
+          autoComplete="off"
+        />
 
         {/* Name */}
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-[#f5f1ec]">
+          <label
+            htmlFor="name"
+            className="block text-sm font-medium text-gray-700 dark:text-[#f5f1ec]"
+          >
             {t("fields.name")}
           </label>
           <input
@@ -63,7 +72,10 @@ export default function ContactForm() {
 
         {/* Email */}
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-[#f5f1ec]">
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-gray-700 dark:text-[#f5f1ec]"
+          >
             {t("fields.email")}
           </label>
           <input
@@ -79,7 +91,10 @@ export default function ContactForm() {
 
         {/* Message */}
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-[#f5f1ec]">
+          <label
+            htmlFor="message"
+            className="block text-sm font-medium text-gray-700 dark:text-[#f5f1ec]"
+          >
             {t("fields.message")}
           </label>
           <textarea
@@ -102,11 +117,12 @@ export default function ContactForm() {
           {loading ? t("buttons.sending") ?? "Invio..." : t("buttons.send")}
         </button>
 
-        {/* Errore inline (se vuoi) */}
-        {err && <p className="text-sm text-red-600 mt-2">Errore: {err}</p>}
+        {err && (
+          <p className="text-sm text-red-600 mt-2">{tModal("error.body")}</p>
+        )}
       </form>
 
-      {/* Modale semplice (Tailwind) */}
+      {/* Modale */}
       {ok && (
         <div
           role="dialog"
@@ -119,16 +135,16 @@ export default function ContactForm() {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-lg font-semibold mb-2 dark:text-[#f5f1ec]">
-              {t("success.title", "Grazie!")}
+              {tModal("success.title")}
             </h2>
             <p className="text-sm mb-4 text-gray-700 dark:text-[#f5f1ec]/80">
-              {t("success.body", "Il tuo messaggio è stato inviato correttamente. Ti risponderò al più presto.")}
+              {tModal("success.body")}
             </p>
             <button
               onClick={() => setOk(false)}
               className="mt-2 inline-flex items-center justify-center rounded-md px-4 py-2 bg-gray-900 text-white dark:bg-[#e6d5c3] dark:text-[#180a07]"
             >
-              {t("success.close", "Chiudi")}
+              {tModal("success.close")}
             </button>
           </div>
         </div>
