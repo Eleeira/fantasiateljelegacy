@@ -11,9 +11,10 @@ export default function ContactForm() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setOk(false);
-    setErr("");
+    const form = e.currentTarget;     // salva riferimento PRIMA degli await
+  setLoading(true);
+  setOk(false);
+  setErr(null);
 
     const fd = new FormData(e.currentTarget);
 
