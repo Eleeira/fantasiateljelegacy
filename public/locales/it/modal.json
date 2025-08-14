@@ -1,0 +1,11 @@
+{
+  "success": {
+    "title": "Grazie!",
+    "body": "Il tuo messaggio è stato inviato correttamente. Ti risponderò al più presto.",
+    "close": "Chiudi"
+  },
+  "error": {
+    "title": "Ops!",
+    "body": "Qualcosa è andato storto. Riprova più tardi."
+  }
+}
