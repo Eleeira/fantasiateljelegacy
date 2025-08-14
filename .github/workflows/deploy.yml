@@ -37,18 +37,37 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Print Node & npm versions
+        run: |
+          node -v
+          npm -v
+
+      - name: Show package.json scripts
+        run: |
+          test -f package.json || { echo "❌ package.json non trovato"; exit 1; }
+          cat package.json
+          echo "---- scripts ----"
+          node -e "console.log(require('./package.json').scripts)"
+
       - name: Install deps (ci if lockfile, else install)
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci --no-audit --no-fund
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
 
-      - name: Build
-        run: npm run build
+      # Type-check solo se esiste tsconfig.json
+      - name: Type-check (no emit)
+        if: ${{ hashFiles('tsconfig.json') != '' }}
+        run: npx tsc --noEmit
 
-      - name: SPA fallback (React Router / Vite)
+      - name: Build (verbose)
+        run: |
+          set -o pipefail
+          npm run build -- --logLevel info 2>&1 | tee build.log
+
+      - name: SPA fallback (React/Vite)
         run: |
           if [ -f dist/index.html ]; then
             cp dist/index.html dist/404.html || true
@@ -58,14 +77,32 @@ jobs:
         run: |
           mkdir -p dist
           echo "fantasiatelje.se" > dist/CNAME
+          echo "CNAME content:"
+          cat dist/CNAME
 
-      # 👇 Nuovo: diagnostica
+      # Diagnostica contenuto artifact
       - name: Show dist tree
         run: |
-          echo "PWD=$(pwd)"
           if [ -d dist ]; then
             echo "--- DIST CONTENTS ---"
             find dist -type f | sort
+            test -f dist/index.html || { echo "❌ dist/index.html mancante"; exit 1; }
           else
-            echo "❌ Manca la cartella dist"
+            echo "❌ Manca la cartella dist (controlla vite.config / outDir / comando build)"
             exit 1
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
