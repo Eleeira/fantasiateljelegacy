@@ -1,0 +1,11 @@
+{
+  "success": {
+    "title": "Tack!",
+    "body": "Ditt meddelande har skickats. Jag återkommer snart.",
+    "close": "Stäng"
+  },
+  "error": {
+    "title": "Oj då!",
+    "body": "Något gick fel. Försök igen senare."
+  }
+}
