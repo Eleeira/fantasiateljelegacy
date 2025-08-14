@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages (branch-based)
 
 on:
   push:
-    branches: [ "feature/i18n-transitions" ] # deploy da questo branch
+    branches: [ "feature/i18n-transitions" ]
   workflow_dispatch:
     inputs:
       ref:
@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true  # <— consigliato
 
 jobs:
   build:
@@ -27,6 +27,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5  # <— facoltativo ma consigliato
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -50,6 +53,12 @@ jobs:
           if [ -f dist/index.html ]; then
             cp dist/index.html dist/404.html || true
           fi
+
+      # Opzionale: includi CNAME nell’artifact (se vuoi forzarlo)
+      - name: Add CNAME to artifact (optional)
+        run: |
+          mkdir -p dist
+          echo "fantasiatelje.se" > dist/CNAME
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
