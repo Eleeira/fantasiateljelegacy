@@ -6,7 +6,7 @@ export default function Home() {
   useTranslation("home"); // namespace
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-7xl mx-auto">
       <section className="p-8 text-center">
         <div className="flex justify-center items-center gap-2">
           <div className="flex items-center justify-center mb-20">
