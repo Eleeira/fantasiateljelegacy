@@ -20,7 +20,7 @@ export default function Footer() {
             Instagram
           </a>
           <a
-            href="www.linkedin.com/in/adadigitalservices"
+            href="https://linkedin.com/in/adadigitalservices"
             target="_blank"
             rel="noreferrer"
             className="hover:text-gray-800 dark:hover:text-white transition-colors"
