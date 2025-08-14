@@ -5,7 +5,7 @@ export default function ContactForm() {
 
   return (
     <form
-      action="https://api.getform.io/v1/forms/d7380df4-6ae9-41fd-aeb9-ff53fbdcd6b8?token=9Jbae36S2hvDBwUXLiZxg34NTLCIWxR6HIysvqV5ofINJjgmWK9XQ8DlQa4i"
+      action="https://getform.io/f/d7380df4-6ae9-41fd-aeb9-ff53fbdcd6b8"
       method="POST"
       className="space-y-4"
        autoComplete="on"
