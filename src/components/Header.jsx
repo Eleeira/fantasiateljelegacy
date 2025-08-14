@@ -5,8 +5,6 @@ import logo from "../assets/logo.svg";
 import fan from "../assets/fan.svg"
 import ToggleTheme from "./ThemeToggle";
 
-
-
 export default function Header({ darkMode, toggleDarkMode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
