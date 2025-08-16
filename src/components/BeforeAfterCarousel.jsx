@@ -50,14 +50,26 @@ export default function BeforeAfterCarousel({ items = [], className = "" }) {
           ‹
         </button>
 
-        <BeforeAfterSlider
-          beforeSrc={cur.before}
-          afterSrc={cur.after}
-          alt={cur.alt || ""}
-          initial={0.5}
-          ratio={cur.ratio || "3 / 2"}
-          className="mx-auto"
-        />
+        <div className="relative">
+  {items.map((item, i) => (
+    <div
+      key={item.key}
+      className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+        i === index ? "opacity-100 relative" : "opacity-0"
+      }`}
+    >
+      <BeforeAfterSlider
+        beforeSrc={item.before}
+        afterSrc={item.after}
+        alt={item.alt || ""}
+        initial={0.5}
+        ratio={item.ratio || "3 / 2"}
+        className="mx-auto"
+      />
+    </div>
+  ))}
+</div>
+
 
         <button
           type="button"
