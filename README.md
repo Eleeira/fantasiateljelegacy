@@ -45,8 +45,6 @@ This project demonstrates my skills in **frontend development**, focusing on res
 
 ## 📂 Project Structure  
 
-
-📂 Project Structure
 /public        
   /locales
     /en
@@ -59,7 +57,6 @@ This project demonstrates my skills in **frontend development**, focusing on res
   App.jsx      # main entry
 index.html
 
-
 ---
 
 ## 🔧 Installation & Usage  
@@ -71,7 +68,7 @@ cd portfolio-website
 npm install
 npm run dev   # run locally
 npm run build # generate optimized build
-
+```
 
 🌍 Live Demo
 👉 https://fantasiatelje.se
