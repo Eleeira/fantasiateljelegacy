@@ -43,7 +43,9 @@ This project demonstrates my skills in **frontend development**, focusing on res
 
 ---
 
-## 📂 Project Structure  
+
+## 📂 Project Structure
+```bash
 /public        
   /locales
     /en
@@ -55,6 +57,7 @@ This project demonstrates my skills in **frontend development**, focusing on res
   /pages
   App.jsx      # main entry
 index.html
+```
 
 ---
 
