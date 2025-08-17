@@ -65,8 +65,8 @@ index.html
 Clone the repository and install dependencies:  
 
 ```bash
-git clone https://github.com/yourusername/portfolio-website.git
-cd portfolio-website
+git clone https://github.com/eleeira/fantasiatelje.git
+cd fantasiatelje
 npm install
 npm run dev   # run locally
 npm run build # generate optimized build
@@ -75,6 +75,7 @@ npm run build # generate optimized build
 🌍 Live Demo
 👉 https://fantasiatelje.se
 
+---
 
 📚 Learning Outcomes
 Through this project I improved my skills in:
@@ -82,12 +83,14 @@ Responsive layouts and accessibility
 Component-based design with React
 Performance optimization with Vite and Tailwind
 
+---
 
 🛤️ Future Improvements / Roadmap
 Add light/dark mode
 Enhance accessibility (ARIA roles, keyboard navigation)
 Integrate CMS or API for dynamic content
 
+---
 
 📬 Contact
 If you like what you see and want to collaborate, feel free to reach out:
@@ -95,6 +98,7 @@ If you like what you see and want to collaborate, feel free to reach out:
 📷 Instagram: @josefsdotterfotografi
 💼 LinkedIn: https://www.linkedin.com/in/adadigitalservices/
 
+---
 
 📄 License
 This project is for personal portfolio use only.
