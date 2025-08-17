@@ -44,7 +44,6 @@ This project demonstrates my skills in **frontend development**, focusing on res
 ---
 
 ## 📂 Project Structure  
-
 /public        
   /locales
     /en
